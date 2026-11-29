@@ -4,26 +4,102 @@
 
 {% block content %}
 <div class="wrap page-narrow">
-  <h1 class="section-title">帮助 · 使用说明</h1>
-  <p class="section-sub">从小红书过来？三步就能找到并下载全套原图。</p>
 
-  <ol class="help-steps">
-    <li>
-      <h2>记住作品编号</h2>
-      <p>小红书每篇笔记的最后一行都标注了作品编号，形如 JPCD0018。本站每套作品的封面正下方、详情页标题下方，显示的是同一个编号。编号是本站与小红书笔记的唯一对应凭据，字母不区分大小写。</p>
-    </li>
-    <li>
-      <h2>在顶部搜索框按编号搜索</h2>
-      <p>在页面顶部的搜索框输入编号，例如 JPCD0018（输入 jpcd0018 也可以），下方会立即出现对应作品，点击即可进入详情页。搜索框同时也支持按标题、标签、分类名搜索。</p>
-    </li>
-    <li>
-      <h2>在详情页下载</h2>
-      <p>进入作品详情页后，页面底部有「立即下载」按钮（手机上会吸附在屏幕最下方），点击后跳转到网盘，无需提取码。站内只展示部分精选预览图，原图全套数量以详情页「数量」为准。</p>
-    </li>
-  </ol>
+  <section class="help-block">
+    <h1 class="help-title"><span class="help-num">01</span>下载指南</h1>
+    <ol class="help-steps">
+      <li>
+        <p class="step-name">找编号</p>
+        <p>外部平台图文底部可见作品编号（如 <b class="hl">JPCD0018</b>，不区分大小写）。</p>
+      </li>
+      <li>
+        <p class="step-name">搜资源</p>
+        <p>顶部搜索框输入 <b class="hl">编号</b>，进入详情页。</p>
+      </li>
+      <li>
+        <p class="step-name">去下载</p>
+        <p>详情页底部点 <b class="hl">「立即下载」</b>，无提取码。</p>
+      </li>
+    </ol>
+    <p class="help-cta">
+      <a class="btn btn-primary" href="/works/">进入作品库 →</a>
+    </p>
+  </section>
 
-  <p class="help-cta">
-    <a class="btn btn-primary" href="/works/">进入作品库 →</a>
-  </p>
+  <section class="help-block help-block-warn">
+    <h1 class="help-title"><span class="help-num">02</span>密码说明</h1>
+    <div class="pw-card">
+      <p class="pw-label">统一解压密码</p>
+      <div class="pw-row">
+        <code class="pw-value" id="unzip-password">photo-site-coo.pages.dev</code>
+        <button class="pw-copy" type="button" data-copy-target="unzip-password">复制</button>
+      </div>
+    </div>
+    <p class="help-warn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 21 20.2H3L12 3.8Z"></path><path d="M12 9.6v4.6"></path><path d="M12 17.4h.01"></path></svg>
+      <span>站内仅展示预览图，全套原图数量请以详情页显示为准。</span>
+    </p>
+  </section>
+
+  <section class="help-block">
+    <h1 class="help-title"><span class="help-num">03</span>资源进度</h1>
+    <p class="help-note">总资源几十 T，正在分批上传中。</p>
+    <div class="prog-row">
+      <span class="prog-label"><i class="dot dot-ok"></i>已上线</span>
+      <span class="prog-tags">
+        <span class="prog-tag is-ok">校园制服</span>
+        <span class="prog-tag is-ok">国风古韵</span>
+        <span class="prog-tag is-ok">街拍穿搭</span>
+        <span class="prog-tag is-ok">礼服派对</span>
+      </span>
+    </div>
+    <div class="prog-row">
+      <span class="prog-label"><i class="dot dot-pending"></i>待上线</span>
+      <span class="prog-tags">
+        <span class="prog-tag">居家氛围</span>
+        <span class="prog-tag">运动健身</span>
+        <span class="prog-tag">旅行度假</span>
+        <span class="prog-tag">二次元COS</span>
+        <span class="prog-tag">艺术写真</span>
+      </span>
+    </div>
+  </section>
+
 </div>
+
+<script>
+(function () {
+  var btn = document.querySelector('.pw-copy');
+  if (!btn) return;
+  var src = document.getElementById(btn.getAttribute('data-copy-target'));
+  if (!src) return;
+
+  function done() {
+    btn.textContent = '已复制';
+    btn.classList.add('is-done');
+    setTimeout(function () {
+      btn.textContent = '复制';
+      btn.classList.remove('is-done');
+    }, 1600);
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  btn.addEventListener('click', function () {
+    var text = src.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text); });
+    } else {
+      fallback(text);
+    }
+  });
+})();
+</script>
 {% endblock %}

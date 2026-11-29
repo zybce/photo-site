@@ -321,7 +321,7 @@ def build():
     render(
         env, "help.html", OUTPUT / "index.html",
         **common,
-        title=f"帮助 · 使用说明 - {site['name']}",
+        title=f"使用指南 - {site['name']}",
         description=site["description"],
         og_image=absolute(site, models[0]["cover"] if models else ""),
     )
