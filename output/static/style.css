@@ -14,7 +14,6 @@
   --cta-2: #ff6f4d;
   --warn: #ff5f56;
   --ok: #4ade80;
-  --pending: #f0b429;
   --radius: 14px;
   --wrap: 1440px;
   --header-h: 108px;
@@ -653,43 +652,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
   color: var(--warn);
 }
 
-/* 资源进度 */
-.help-note { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
-.prog-row { display: flex; align-items: flex-start; gap: 12px; }
-.prog-row + .prog-row { margin-top: 12px; }
-.prog-label {
-  flex: 0 0 78px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-top: 5px;
-  font-size: 13px;
-  color: var(--fg-dim);
-  white-space: nowrap;
-}
-.dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
-.dot-ok { background: var(--ok); box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15); }
-.dot-pending { background: var(--pending); box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.15); }
-.prog-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.prog-tag {
-  padding: 4px 10px;
-  border: 1px solid var(--line-soft);
-  border-radius: 6px;
-  background: var(--panel);
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-.prog-tag.is-ok {
-  color: var(--fg-dim);
-  border-color: rgba(74, 222, 128, 0.22);
-  background: rgba(74, 222, 128, 0.07);
-}
-
 @media (max-width: 560px) {
   .help-block + .help-block { margin-top: 36px; padding-top: 36px; }
-  .prog-row { flex-direction: column; gap: 8px; }
-  .prog-label { flex: none; padding-top: 0; }
 }
 
 .faq { margin: 10px 0 22px; }
